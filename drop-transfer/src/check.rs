@@ -4,11 +4,18 @@ use std::{
     sync::Arc,
 };
 
-use hyper::StatusCode;
+use http_body_util::Empty;
+use hyper::{body::Bytes, StatusCode};
+use hyper_util::{
+    client::legacy::{connect::HttpConnector, Client},
+    rt::TokioExecutor,
+};
 use slog::{debug, info, Logger};
 use tokio_util::sync::CancellationToken;
 
 use crate::{auth, protocol, service::State, tasks::AliveGuard, utils, IncomingTransfer, Transfer};
+
+type CheckClient = Client<HttpConnector, Empty<Bytes>>;
 
 #[derive(thiserror::Error, Debug)]
 enum RequestError {
@@ -71,10 +78,10 @@ async fn run(state: &State, xfer: &Arc<IncomingTransfer>, logger: &Logger) -> Co
 }
 
 async fn ask_server_if_alive(state: &State, xfer: &IncomingTransfer, logger: &Logger) -> bool {
-    let mut connector = hyper::client::HttpConnector::new();
+    let mut connector = HttpConnector::new();
     connector.set_local_address(Some(state.addr));
 
-    let client = hyper::Client::builder().build::<_, hyper::Body>(connector);
+    let client: CheckClient = Client::builder(TokioExecutor::new()).build(connector);
 
     let versions_to_try = [protocol::Version::V6];
 
@@ -113,7 +120,7 @@ async fn ask_server_if_alive(state: &State, xfer: &IncomingTransfer, logger: &Lo
 
 // Returns whether the transfer is alive
 async fn make_request(
-    client: &hyper::Client<hyper::client::HttpConnector>,
+    client: &CheckClient,
     ip: IpAddr,
     version: protocol::Version,
     xfer_id: uuid::Uuid,
@@ -136,7 +143,7 @@ async fn make_request(
 
     let req = req
         .header(key, value)
-        .body(hyper::Body::empty())
+        .body(Empty::new())
         .expect("Creating request should not fail");
 
     let response = client
@@ -168,7 +175,7 @@ async fn make_request(
             debug!(logger, "Building 'authorization' request");
             let req = hyper::Request::get(url)
                 .header(key, value)
-                .body(hyper::Body::empty())
+                .body(Empty::new())
                 .expect("Creating request should not fail");
 
             let response = client
