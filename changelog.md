@@ -1,5 +1,5 @@
-### UNRELEASED
-### **UNRELEASED**
+### v9.1.0
+### **Chrono Trigger**
 ---
 * Bump moose to v18.0.0
 * Bump Rust to 1.99.1
