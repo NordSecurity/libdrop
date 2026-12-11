@@ -1,3 +1,11 @@
+### UNRELEASED
+### **UNRELEASED**
+---
+* Bump serde_json to 1.0.157
+
+---
+<br>
+
 ### v9.1.0
 ### **Chrono Trigger**
 ---
