@@ -1,3 +1,11 @@
+### UNRELEASED
+### **UNRELEASED**
+---
+* Make the C# bindings public
+
+---
+<br>
+
 ### v9.1.0
 ### **Chrono Trigger**
 ---
