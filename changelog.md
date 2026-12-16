@@ -1,8 +1,8 @@
-### UNRELEASED
-### **UNRELEASED**
+### v9.1.1
+### **Chrono Trigger**
 ---
 * Make the C# bindings public
-
+* Fix broken warp stop() which might prevent libdrop from stopping 
 ---
 <br>
 
