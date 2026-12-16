@@ -270,13 +270,29 @@ pub(crate) fn spawn(
 
     let future = warp::serve(service)
         .incoming(listener)
-        .graceful(stop.cancelled_owned())
+        .graceful(stop.clone().cancelled_owned())
         .run();
+
+    // Passing `stop` to `graceful()` is not enough to stop the server.
+    //
+    // The warp server waits for two things at once: a new connection and the
+    // `stop` signal. When both are ready, it always takes the new connection.
+    // An error from `accept()` counts as "ready" too. After an error, warp
+    // sleeps for a second and waits again.
+    //
+    // If the listening socket is broken, `accept()` fails every time. Then
+    // warp takes the error every time and never gets to the `stop` signal.
+    // This happens on Android when the system destroys the socket.
+    //
+    // So we wait for `stop` a second time here, outside of warp. Whichever
+    // finishes first, the server or `stop`, ends this task. Ending the task
+    // drops the server together with its listening socket.
+    let future = futures::future::select(Box::pin(future), Box::pin(stop.cancelled_owned()));
 
     // A warp 0.4 server awaited in a spawned `async` block fails the `Send`,
     // check https://github.com/seanmonstar/warp/issues/1130 and
     // https://github.com/seanmonstar/warp/issues/1139
-    tokio::spawn(futures::FutureExt::map(future, move |()| {
+    tokio::spawn(futures::FutureExt::map(future, move |_| {
         drop(alive);
         debug!(logger, "WS server stopped");
     }));
