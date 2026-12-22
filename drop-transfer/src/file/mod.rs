@@ -5,7 +5,7 @@ mod reader;
 use std::{
     fmt,
     future::Future,
-    io::{self, BufRead, Read, Write},
+    io::{self, BufRead, Read},
     path::{Path, PathBuf},
 };
 #[cfg(unix)]
@@ -355,7 +355,7 @@ where
             break;
         }
 
-        csum.write_all(buf)?;
+        csum.update(buf);
 
         let n = buf.len();
         reader.consume(n);
