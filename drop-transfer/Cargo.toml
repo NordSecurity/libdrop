@@ -50,5 +50,5 @@ governor = { version = "0.10.4", default-features = false, features = ["dashmap"
 once_cell = "1.18.0"
 
 [target.'cfg(target_os = "macos")'.dependencies]
-core-foundation = "0.9"
+core-foundation = "0.10"
     
