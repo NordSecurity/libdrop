@@ -258,7 +258,7 @@ impl FileToSend {
         let mut files = Vec::new();
         let mut breadth = 0;
 
-        for entry in WalkDir::new(path).min_depth(1).into_iter() {
+        for entry in WalkDir::new(path).min_depth(1).max_open(10).into_iter() {
             let entry = entry?;
             let meta = entry.metadata()?;
 
