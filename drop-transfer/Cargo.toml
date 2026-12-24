@@ -3,6 +3,9 @@ name = "drop-transfer"
 version = "1.0.0"
 edition = "2021"
 resolver = "2"
+license = "GPL-3.0-only"
+repository = "https://github.com/NordSecurity/libdrop"
+publish = false
 
 [[example]]
 name = "udrop"
@@ -31,7 +34,7 @@ hex = { version = "0.4.3", features = ["serde"] }
 hyper = "1"
 hyper-util = { version = "0.1", features = ["client-legacy", "http1", "tokio"] }
 http-body-util = "0.1"
-infer = "0.13.0"
+infer = "0.22.0"
 libc = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
@@ -40,15 +43,15 @@ slog = { workspace = true }
 strum = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true }
-tokio-tungstenite = "0.29"
+tokio-tungstenite = "0.30"
 tokio-util = "0.7.8"
 uuid = { workspace = true }
 warp = { version = "0.4", default-features = false, features = ["server", "websocket"] }
-walkdir = "2.3.3"
+walkdir = "3.1.1"
 async_cell = "0.2.2"
-governor = { version = "0.6.0", default-features = false, features = ["dashmap", "std"] }
+governor = { version = "0.10.4", default-features = false, features = ["dashmap", "std"] }
 once_cell = "1.18.0"
 
 [target.'cfg(target_os = "macos")'.dependencies]
-core-foundation = "0.9"
+core-foundation = "0.10"
     

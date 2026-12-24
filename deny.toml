@@ -8,3 +8,19 @@ ignore = [
     # The fix needs a newer rusqlite, see LLT-7910 and LLT-7912.
     "RUSTSEC-2026-0459", # libsqlite3-sys
 ]
+
+[licenses]
+allow = [
+    "BSD-2-Clause",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Apache-2.0",
+    "MIT",
+    "BSD-3-Clause",
+    "Zlib"
+]
+
+[licenses.private]
+ignore = true
+registries = []
+

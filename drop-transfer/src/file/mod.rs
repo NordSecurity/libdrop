@@ -5,7 +5,7 @@ mod reader;
 use std::{
     fmt,
     future::Future,
-    io::{self, BufRead, Read, Write},
+    io::{self, BufRead, Read},
     path::{Path, PathBuf},
 };
 #[cfg(unix)]
@@ -258,7 +258,7 @@ impl FileToSend {
         let mut files = Vec::new();
         let mut breadth = 0;
 
-        for entry in WalkDir::new(path).min_depth(1).into_iter() {
+        for entry in WalkDir::new(path).min_depth(1).max_open(10).into_iter() {
             let entry = entry?;
             let meta = entry.metadata()?;
 
@@ -355,7 +355,7 @@ where
             break;
         }
 
-        csum.write_all(buf)?;
+        csum.update(buf);
 
         let n = buf.len();
         reader.consume(n);

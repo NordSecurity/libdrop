@@ -2,6 +2,9 @@
 name = "drop-analytics"
 version = "1.0.0"
 edition = "2021"
+license = "GPL-3.0-only"
+repository = "https://github.com/NordSecurity/libdrop"
+publish = false
 
 [dependencies]
 slog = { workspace = true }

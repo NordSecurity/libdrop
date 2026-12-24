@@ -2,12 +2,15 @@
 name = "drop-auth"
 version = "0.1.0"
 edition = "2021"
+license = "GPL-3.0-only"
+repository = "https://github.com/NordSecurity/libdrop"
+publish = false
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
 base64 = { workspace = true }
 rand = "0.8.5"
-hmac = "0.12.1"
+hmac = "0.13.0"
 x25519-dalek = { version = "3.0.0", features = ["static_secrets"] }
 sha2 = { workspace = true }
